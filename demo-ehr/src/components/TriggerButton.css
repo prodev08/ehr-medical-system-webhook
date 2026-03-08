@@ -1,0 +1,37 @@
+.trigger-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.trigger-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.trigger-btn--primary {
+  background: var(--accent, #3b82f6);
+  color: white;
+}
+
+.trigger-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.trigger-btn--secondary {
+  background: var(--border, #2d3a4d);
+  color: var(--text, #e6edf3);
+}
+
+.trigger-btn--secondary:hover:not(:disabled) {
+  background: #3d4d66;
+}
+
+.trigger-btn--danger {
+  background: var(--danger, #ef4444);
+  color: white;
+}

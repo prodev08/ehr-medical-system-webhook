@@ -1,0 +1,72 @@
+.ehr-control {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.ehr-control-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: var(--text, #e6edf3);
+}
+
+.ehr-control-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted, #8b9cb3);
+  font-size: 0.95rem;
+}
+
+.ehr-control-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.ehr-control-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted, #8b9cb3);
+}
+
+.ehr-control-form select,
+.ehr-control-form input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #2d3a4d);
+  border-radius: 6px;
+  background: var(--bg, #0f1419);
+  color: var(--text, #e6edf3);
+  min-width: 120px;
+}
+
+.ehr-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ehr-control-auto-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ehr-control-auto-hint {
+  font-size: 0.8rem;
+  color: var(--muted, #8b9cb3);
+}
+
+.ehr-control-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--success, #22c55e);
+}
+
+.ehr-control-message.error {
+  color: var(--danger, #ef4444);
+}
