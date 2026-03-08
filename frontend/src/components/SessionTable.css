@@ -1,0 +1,258 @@
+.session-table-wrap {
+  width: max-content;
+  max-height: min(720px, 85vh);
+  overflow-x: visible;
+  overflow-y: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.session-table-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.session-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.session-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.session-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: #3d4d66;
+}
+
+.session-table-wrap::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.session-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.session-table th,
+.session-table td {
+  padding: 0.35rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.session-table th {
+  position: sticky;
+  z-index: 2;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  box-shadow: 0 1px 0 0 var(--border);
+}
+
+/* Sticky header row */
+.session-table thead tr:first-child th {
+  top: 0;
+}
+
+.session-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.session-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Discharged row: whole row is "out" – tint all cells, red bar on far left */
+.session-table-row--discharged td {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.session-table-row--discharged .session-table-no-col {
+  background: rgba(239, 68, 68, 0.05);
+  border-left: 2px solid rgba(239, 68, 68, 0.4);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.session-table-row--discharged .session-table-patient-col {
+  background: rgba(239, 68, 68, 0.05);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.session-table-row--discharged:hover td {
+  background: rgba(239, 68, 68, 0.07);
+}
+
+/* Sticky No column (first column) */
+.session-table-no-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  max-width: 2.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.session-table thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+/* Sticky patient column (second column) */
+.session-table-patient-col {
+  position: sticky;
+  left: 2.25rem;
+  z-index: 1;
+  min-width: 7.5rem;
+  max-width: 7.5rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+/* Status column */
+.session-table-status-col {
+  min-width: 4.5rem;
+  max-width: 4.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Outreach column */
+.session-table-needs-outreach-col {
+  min-width: 4.5rem;
+  text-align: center;
+  vertical-align: middle;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+.session-table-session-sub {
+  min-width: 5rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0.35rem 0.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.session-table-status {
+  display: inline-block;
+  font-weight: 500;
+}
+
+.session-table-status--active {
+  color: var(--success, #22c55e);
+}
+
+.session-table-status--inactive {
+  color: var(--danger, #ef4444);
+}
+
+.session-table thead th:nth-child(2) {
+  left: 2.25rem;
+  z-index: 3;
+}
+
+/* Session count column */
+.session-table-count-col {
+  min-width: 3.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  border-right: none;
+  border-left: 1px solid var(--border);
+  box-shadow: -1px 0 0 var(--border);
+}
+
+.session-table thead th.session-table-count-col {
+  border-left: 1px solid var(--border);
+  box-shadow: -1px 0 0 var(--border), 0 1px 0 var(--border);
+}
+
+.session-table-patient-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-table-contact-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warning, #eab308);
+  opacity: 0.9;
+}
+
+.session-table-contact-icon:hover {
+  opacity: 1;
+}
+
+.session-table-contact-icon--disabled {
+  color: var(--muted);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.session-table-contact-icon--disabled:hover {
+  opacity: 0.4;
+}
+
+/* Session cells - vertical borders from base th/td; last column (Count) has border-left instead */
+.session-table-cell {
+  min-width: 5rem;
+  text-align: center;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.session-table-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.session-table-status-icon--empty {
+  opacity: 0.4;
+}
+
+.session-table-cell--completed {
+  color: var(--success, #22c55e);
+}
+
+.session-table-cell--no_show {
+  color: var(--warning, #eab308);
+}
+
+.session-table-cell--scheduled {
+  color: var(--accent, #3b82f6);
+}
+
